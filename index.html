@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPack | Algorithm Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">◆</span> SmartPack<span class="brand-dot">.</span></a>
+    <span class="top-label">ALGORITHM EXPLORER</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> REAL-WORLD OPTIMIZATION</div>
+      <h1>Pack smarter.<br><span>Compare algorithms.</span></h1>
+      <p class="hero-copy">Discover how different algorithms solve the 0/1 Knapsack Problem. Choose what goes into your backpack while maximizing the total value without exceeding its capacity.</p>
+      <a class="hero-link" href="#explorer">Explore the algorithms <span>↓</span></a>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="backpack"><div class="bag-handle"></div><div class="bag-pocket"></div><div class="bag-mark">S</div></div>
+        <div class="float-card card-a">⚖️ <b>Weight</b><small>Stay in capacity</small></div>
+        <div class="float-card card-b">✦ <b>Value</b><small>Get the best set</small></div>
+      </div>
+    </section>
+
+    <section class="intro-grid">
+      <article class="info-card"><div class="info-icon">◎</div><h3>The problem</h3><p>You have a backpack with a weight limit and several items. Each item has a weight and a value. You must decide which items to include.</p></article>
+      <article class="info-card"><div class="info-icon">↗</div><h3>Why it matters</h3><p>This problem models real decisions in shipping, budgeting, resource allocation, and choosing what to carry with limited space.</p></article>
+      <article class="info-card"><div class="info-icon">⌘</div><h3>What we compute</h3><p>We calculate a selection of items, its total weight, and its total value using four different algorithmic techniques.</p></article>
+    </section>
+
+    <section class="explorer" id="explorer">
+      <div class="section-heading">
+        <div><div class="eyebrow">INTERACTIVE WORKSPACE</div><h2>Build your backpack</h2></div>
+        <p>Enter your items, then switch between approaches to compare their results.</p>
+      </div>
+
+      <div class="workspace">
+        <aside class="input-panel">
+          <div class="panel-title"><span>01</span><h3>Problem inputs</h3></div>
+          <label for="capacity">Backpack capacity <small>(maximum weight)</small></label>
+          <div class="capacity-wrap"><input id="capacity" type="number" min="1" max="10000" value="15"><span>weight units</span></div>
+          <div class="items-head"><h4>Your items</h4><span id="item-count">4 items</span></div>
+          <div id="items-list"></div>
+          <button class="add-btn" id="add-item" type="button">＋ Add another item</button>
+          <button class="primary-btn full" id="solve-btn" type="button">Solve with all algorithms <span>→</span></button>
+          <p class="hint">Use positive whole numbers for weight and value. Item names must be unique.</p>
+          <div id="error-message" class="error" role="alert"></div>
+        </aside>
+
+        <section class="results-panel">
+          <div class="panel-title"><span>02</span><h3>Algorithm results</h3></div>
+          <div class="tabs" role="tablist" aria-label="Algorithm approaches">
+            <button class="tab active" data-algo="brute" role="tab" aria-selected="true">Brute force</button>
+            <button class="tab" data-algo="greedy" role="tab" aria-selected="false">Greedy</button>
+            <button class="tab" data-algo="dp" role="tab" aria-selected="false">Dynamic programming</button>
+            <button class="tab" data-algo="backtrack" role="tab" aria-selected="false">Backtracking</button>
+          </div>
+          <div class="result-intro">
+            <div><span class="result-kicker">CURRENT APPROACH</span><h3 id="algorithm-name">Brute Force</h3></div>
+            <span class="complexity" id="complexity">O(2ⁿ)</span>
+          </div>
+          <p class="algorithm-description" id="algorithm-description">Checks every possible combination of items and selects the valid combination with the highest value.</p>
+          <div class="metric-grid">
+            <div class="metric"><span>Total value</span><strong id="total-value">—</strong></div>
+            <div class="metric"><span>Total weight</span><strong id="total-weight">—</strong></div>
+            <div class="metric"><span>Items selected</span><strong id="selected-count">—</strong></div>
+          </div>
+          <div class="selected-box">
+            <div class="selected-head"><h4>Selected items</h4><span id="capacity-status">Capacity —</span></div>
+            <div id="selected-items" class="selected-items"><p class="empty">Click “Solve with all algorithms” to see the result.</p></div>
+          </div>
+          <div class="explain-box"><div class="explain-icon">ⓘ</div><div><b>How this approach works</b><p id="algorithm-explanation">The algorithm evaluates possible item selections and keeps the best valid result.</p></div></div>
+          <div class="runtime-row"><span>Execution time</span><strong id="runtime">—</strong></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="comparison">
+      <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Compare all four approaches</h2></div><p>The same input is passed to each algorithm. Greedy may produce a different result because it makes locally optimal choices.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Best value</th><th>Weight</th><th>Time complexity</th><th>Optimal guarantee</th></tr></thead><tbody id="comparison-body"><tr><td colspan="5" class="empty">Solve the problem to populate the comparison.</td></tr></tbody></table></div>
+      <div class="chart-card"><div class="chart-heading"><h3>Value comparison</h3><span>Higher is better</span></div><div id="value-chart" class="bars"><p class="empty">Results will appear here.</p></div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#">◆ SmartPack<span class="brand-dot">.</span></a><span>Algorithm Explorer · 0/1 Knapsack Problem</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
